@@ -1,5 +1,7 @@
 # Gangan Progress · 敢敢进度条
 
+**[Download skill](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress.zip) · [Offline gallery](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress-gallery.html) · [17-second demo](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress-demo.mp4) · [Release notes](https://github.com/DareYang/gangan-video-progress/releases/tag/v1.0.0)**
+
 [简体中文](README.md) · [Character styles](docs/styles-a.png) · [Minimal styles](docs/styles-b.png)
 
 **Turn chapter names and timings into an animated progress bar.** Use it in a tutorial, a screen recording or a web presentation. Choose from 10 character animations and 10 minimal designs.
