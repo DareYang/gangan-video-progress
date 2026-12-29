@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+/GitHub发布资料/
+/GitHub发布资料.zip
+/gangan-progress.zip
+/敢敢进度条-20款动画预览.html
+/敢敢进度条-20款演示.mp4
+/示例-A01直线滑轨-透明.mov

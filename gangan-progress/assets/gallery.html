@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>敢敢进度条 · 20 款动画 | 杨敢敢Go</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#19462d;--ink:#152c21;--muted:#65776b;--line:#dfe7df;--spring:#4e9b2d;--fog:#f0f5ed;--soft:#f6f8f4;--accent:#56a632;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--soft);font-synthesis:none}
+body,h1,h2,p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer;padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .18s,color .18s,box-shadow .18s,border-color .18s;white-space:nowrap}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9acb79;outline-offset:3px}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(1232px,92vw);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.row,.spread,.brand,.controls,.tabs,.actions,.swatches,.title{display:flex;align-items:center}
+.spread{justify-content:space-between;gap:10px}
+header .wrap{height:74px}
+.brand{gap:11px}
+.brand svg{width:41px;height:41px}
+h1{font-size:22px;letter-spacing:-.7px;font-weight:750}
+.by{border-left:1px solid #d8e0da;padding-left:14px;margin-left:4px;color:var(--muted);font-size:13px;font-weight:500}
+.actions{gap:20px}
+.btn{font-weight:600;font-size:14px;height:40px;padding:0 17px;border-radius:10px;border:1px solid var(--line);background:white}
+.btn:hover,.iconbtn:hover,.plain:hover{background:#eff5ec;color:var(--pine)}
+.primary,.primary:hover{background:var(--pine);border-color:var(--pine);color:white}
+.primary:hover{background:#276040}
+.plain{font-size:14px;color:#486052;border-radius:8px;padding:6px}
+main{padding:29px 0 15px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:20px;align-items:stretch}
+.panel,.option{border:1px solid var(--line);border-radius:20px;background:white;overflow:hidden;box-shadow:0 2px 4px #17351b03}
+.viewer{display:flex;flex-direction:column;min-width:0}
+.stage{display:flex;flex-direction:column;flex:1;background:linear-gradient(118deg,#f8fcf2 0%,#f3fae9 55%,#eaf6df 100%);padding:24px 26px 14px;min-height:306px}
+.title{gap:11px}
+h2{font-size:19px;letter-spacing:-.35px;font-weight:700}
+.title h2{font-size:22px}
+.code{font:700 13px/1.6 ui-monospace,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums;border-radius:7px;padding:2px 8px;color:#46743d;background:#eaf4e4}
+.title .code{background:var(--pine);color:white;font-size:15px;padding:3px 10px;border-radius:8px}
+.kind{font-size:13px;color:#6a806c}
+.nav{gap:7px}
+.iconbtn{width:34px;height:34px;flex:none;border-radius:50%;color:var(--pine)}
+.nav .iconbtn{background:#ffffffbe;border:1px solid #dbe6d5}
+.nav .iconbtn:hover{background:white;box-shadow:0 2px 8px #19462d12}
+.art{display:grid;align-items:center;flex:1;margin:0 2.4% 10px}
+canvas{width:100%;height:auto;display:block;pointer-events:none}
+.controls{height:74px;padding:0 24px;gap:14px;border-top:1px solid var(--line)}
+#play{background:var(--pine);color:white;width:39px;height:39px}
+#play:hover{background:#317146}
+#play svg{width:17px;height:17px}
+#replay{margin:0 -4px}
+#clock{font:500 13px/1.4 ui-monospace,monospace;color:#738078;white-space:nowrap}
+#clock b{color:var(--ink);font-weight:600}
+#scrub{--pos:12.5%;-webkit-appearance:none;appearance:none;flex:1;margin:0;min-width:28px;height:24px;cursor:pointer;background:transparent}
+#scrub::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--accent) 0 var(--pos),#e6ece4 var(--pos) 100%)}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border:2px solid white;background:var(--accent);box-shadow:0 0 0 1px #14352622;border-radius:50%;margin-top:-4.5px}
+#scrub::-moz-range-track{background:#e6ece4;height:6px;border-radius:6px}
+#scrub::-moz-range-progress{background:var(--accent);height:6px;border-radius:6px}
+#scrub::-moz-range-thumb{width:12px;height:12px;border:2px solid white;background:var(--accent);border-radius:50%}
+#speed{font-size:13px;font-weight:600;background:#f4f7f1;border-radius:8px;border:0;padding:6px 7px;cursor:pointer}
+.viewer:fullscreen{background:white;justify-content:center}
+.viewer:fullscreen .stage{min-height:0}
+.viewer:fullscreen .art{width:min(90vw,200vh);margin-inline:auto}
+.settings{padding:19px 22px 21px;display:flex;flex-direction:column;gap:12px}
+.settings h2{font-size:17px}
+.settings .plain{font-size:13px;padding:4px 1px;gap:4px}
+.settings .plain svg{width:15px;height:15px}
+.fields,.field{display:grid;grid-template-columns:19px 1fr 68px 19px;gap:8px;align-items:center}
+.fields{font-size:12px;color:var(--muted);padding:0 0 8px}
+.field+.field{margin-top:7px}
+.field .num{font:500 12px ui-monospace,monospace;color:#8a998f}
+.field input{width:100%;font-size:14px;line-height:1.4;border:1px solid var(--line);border-radius:9px;background:#fafcf9;padding:6px 10px;height:34px;outline-offset:0}
+.field input:focus{background:white;outline:2px solid #a4ca93}
+.field input[type=number]{appearance:textfield;-moz-appearance:textfield;text-align:center}
+.field input::-webkit-inner-spin-button,.field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.field input:invalid{border-color:#c8724b}
+.field button{height:30px;color:#92a296}
+.field button:hover{color:#ab5136}
+.field svg{width:16px}
+#add{font-size:13px;font-weight:600;color:#357232}
+#total{font-size:13px;color:#65776b;font-variant-numeric:tabular-nums}
+.tint{padding:15px 0 4px;border-top:1px solid #e8eee7;font-size:14px}
+.swatches{gap:12px}
+.swatch,.picker{width:23px;height:23px;display:inline-flex;position:relative;align-items:center;justify-content:center;border-radius:50%;cursor:pointer}
+.swatch[aria-pressed=true],.picker.selected{box-shadow:0 0 0 2px white,0 0 0 3.5px var(--pine)}
+.swatch svg{width:14px;height:14px;color:white;stroke-width:3}
+.picker{background:conic-gradient(#ee8c7c,#f6ce50,#8fd377,#53bdc7,#9885e4,#ee8c7c)}
+.picker:before{content:"";border-radius:50%;background:white;width:11px;height:11px}
+.picker input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0}
+.picker:focus-within{outline:2px solid var(--pine);outline-offset:3px}
+.save{display:grid;grid-template-columns:1fr 1.45fr;gap:10px;margin-top:auto}
+.save .btn{padding:0;font-size:13px}
+.library{margin:34px 0 17px}
+.count{margin-left:9px;font:600 14px ui-monospace,monospace;color:#6b8070}
+.library h2{font-size:22px}
+.tabs{gap:2px;background:#e9efe6;border-radius:12px;padding:4px}
+.tabs button{font-size:13px;font-weight:500;border-radius:9px;height:32px;padding:0 16px;color:#607064}
+.tabs button[aria-pressed=true]{color:var(--pine);font-weight:650;background:white;box-shadow:0 1px 4px #213b2410}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.option{display:flex;flex-direction:column;gap:2px;justify-content:space-between;align-items:stretch;position:relative;padding:17px 18px 12px;border-radius:16px;white-space:normal}
+.option:hover{border-color:#a5c79a;box-shadow:0 5px 13px #28461b09}
+.option[aria-pressed=true]{border-color:#529e3d;box-shadow:0 0 0 1px #529e3d;background:#fbfef8}
+.optname{gap:9px;font-weight:600;font-size:15px}
+.option[aria-pressed=true] .code{background:#529e3d;color:white}
+.check{margin-left:auto;width:21px;height:21px;border-radius:50%;background:#529e3d;color:white;display:none;align-items:center;justify-content:center}
+.check svg{width:14px;stroke-width:2.75}
+.option[aria-pressed=true] .check{display:inline-flex}
+.mini{display:grid;align-items:center;width:100%;aspect-ratio:1000/339}
+footer{font-size:12px;color:#78887c;text-align:center;padding:24px 0 31px}
+dialog{width:min(460px,91vw);padding:24px;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 80px #152c211c;color:var(--ink)}
+dialog::backdrop{background:#0f301f55;backdrop-filter:blur(3px)}
+dialog p{font-size:14px;line-height:1.8;margin:14px 0}
+code{font-size:13px;overflow-wrap:anywhere}
+textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:11px;font-size:14px;line-height:1.6;background:#f5f9f1}
+#again{width:100%;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:20;background:#173f2c;color:white;box-shadow:0 6px 24px #1d44242a;border-radius:11px;font-size:14px;max-width:90vw}
+#toast:not(:empty){padding:12px 20px}
+[hidden]{display:none!important}
+@media (max-width:1040px){
+ .work{grid-template-columns:minmax(0,1fr) 315px;gap:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{padding:0 13px;gap:8px}.stage{padding:19px 17px 0}.settings{padding:17px}.swatches{gap:10px}.art{margin:0 0 12px}
+}
+@media(max-width:830px){
+ .work{grid-template-columns:minmax(0,1fr)}.wrap{width:min(94vw,730px)}.stage{min-height:250px}.settings{gap:12px}.by{display:none}.settings .save{grid-template-columns:1fr 1fr}.controls{height:59px}.art{margin:8px 1% 18px}.viewer{border-radius:16px}.library{margin-top:25px}.grid{gap:12px}.actions{gap:8px}.field input{font-size:16px}.option{padding:13px}.title h2{font-size:19px}
+}
+@media(max-width:590px){
+ .grid{grid-template-columns:1fr}.stage{min-height:196px;padding:15px 12px 0}.title{gap:7px}.title h2{font-size:18px}.title .code{font-size:13px}.nav .iconbtn{width:30px;height:30px}.kind{display:none}.controls{gap:6px;padding:0 10px}#play{width:33px;height:33px}#replay{width:27px}#clock{font-size:11px}#speed{font-size:12px;padding:5px 2px}#expand{display:none}.wrap{width:92vw}header .wrap{height:62px}.brand{gap:6px}.brand svg{width:32px;height:32px}h1{font-size:18px}.actions .btn{font-size:12px;padding:0 10px;height:34px}#help span{display:none}main{padding-top:16px}.library h2{font-size:18px}.tabs button{padding:0 10px;font-size:12px}.tabs{padding:3px}.count{font-size:12px;margin-left:4px}.swatches{gap:9px}.swatch,.picker{width:21px;height:21px}.art{margin:8px 0 15px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap spread">
+ <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true" stroke="none" style="stroke:none"><rect width="44" height="44" rx="14" fill="#19462d"/><path d="M8 24h28a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 1 0-7" fill="#709579"/><rect x="5" y="24" width="21" height="7" rx="3.5" fill="#c5ef83"/><path d="M22 24C9 23 10 13 10 13c8 0 12 4 12 11M22 22C22 13 28 9 36 9c-1 8-6 12-14 13" fill="#c5ef83"/><circle cx="22" cy="27.5" r="5.7" fill="white"/></svg><h1>敢敢进度条</h1><span class="by">杨敢敢Go 出品</span></div>
+ <div class="actions"><button class="plain" id="help" aria-label="如何调用" data-icon="info"><span>如何调用</span></button><button class="btn primary" id="copy" data-icon="copy">复制调用语句</button></div>
+</div>
+</header>
+<main class="wrap">
+ <div class="work">
+  <section class="viewer panel" aria-label="动画预览">
+   <div class="stage">
+    <div class="spread"><div class="title"><span id="code" class="code"></span><h2 id="name"></h2><span class="kind"></span></div>
+     <div class="nav row"><button id="prev" class="iconbtn" aria-label="上一款" title="上一款" data-icon="left"></button><button id="next" class="iconbtn" aria-label="下一款" title="下一款" data-icon="right"></button></div>
+    </div>
+    <div class="art"><canvas id="main"></canvas></div>
+   </div>
+   <div class="controls">
+    <button class="iconbtn" id="play" aria-label="暂停"></button>
+    <button class="iconbtn" id="replay" title="重新播放" aria-label="重新播放" data-icon="replay"></button>
+    <input id="scrub" aria-label="播放进度" type="range" min="0" max="10000" step="1" value="1250">
+    <span id="clock"><b>00:00</b> / <span>00:12</span></span>
+    <select id="speed" aria-label="预览速度" title="预览速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    <button id="expand" class="iconbtn" title="全屏预览" aria-label="全屏预览" data-icon="full"></button>
+   </div>
+  </section>
+  <section class="panel settings">
+   <div class="spread"><h2>动画设置</h2><button id="reset" class="plain" data-icon="replay">恢复默认</button></div>
+   <div><div class="fields"><span></span><span>章节名称</span><span style="text-align:center">时长 (秒)</span></div><div id="rows"></div></div>
+   <div class="spread"><button class="plain" id="add" data-icon="plus">添加章节</button><span id="total"></span></div>
+   <div class="tint spread"><strong>主色</strong><div class="swatches"><label class="picker" title="自定义主色"><input id="color" type="color" aria-label="自定义主色"></label></div></div>
+   <div class="save"><button id="png" class="btn" data-icon="image" title="保存这一帧的透明 PNG">保存 PNG</button><button class="btn primary" id="html" data-icon="download">下载 HTML 动画</button></div>
+  </section>
+ </div>
+ <div class="spread library">
+   <div class="row"><h2>动画样式</h2><span class="count">20</span></div>
+   <div class="tabs"><button data-filter="" aria-pressed="true">全部</button><button data-filter="A" aria-pressed="false">角色款</button><button data-filter="B" aria-pressed="false">简约款</button></div>
+ </div>
+ <div class="grid" id="cards"></div>
+</main>
+<footer>杨敢敢Go　·　敢敢进度条</footer>
+<dialog id="guide">
+ <div class="spread"><h2>调用敢敢进度条</h2><button class="iconbtn" data-icon="close" aria-label="关闭" id="close"></button></div>
+ <p>把压缩包里的整个 <code>gangan-progress</code> 文件夹放入 <code>~/.codex/skills/</code>，新开一个 Codex 会话，粘贴下方语句即可调用。</p>
+ <textarea readonly aria-label="当前调用语句" id="prompt" rows="4"></textarea>
+ <button class="btn primary" data-icon="copy" id="again">复制调用语句</button>
+ <p>也可以直接下载 HTML 动画，离线打开后按空格暂停或继续。用于视频剪辑时，在调用语句中指定“导出透明 MOV”。</p>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="progress.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const icons={
+  play:'<path fill="currentColor" d="M6 4 20 12 6 20Z"/>',
+  pause:'<path stroke-width="4.5" d="M7.5 5v14M16.5 5v14"/>',
+  replay:'<path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/>',
+  full:'<path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4 2.3C12 12 12 12.6 12 13.5M12 17h.01"/>',
+  copy:'<rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9c0 1.2.8 2 2 2"/>',
+  left:'<path d="m14.5 6-6 6 6 6"/>', right:'<path d="m9.5 6 6 6-6 6"/>',
+  plus:'<path d="M4 12h16M12 4v16"/>',
+  download:'<path d="M12 3v12M7 10l5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/>',
+  check:'<path d="m5 13 4 4 10-10"/>',close:'<path d="M6 6l12 12M6 18 18 6"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.7"/><path d="m5 19 8-8 7 7"/>'
+};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
+all('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+const G=GanganProgress, ids=Object.keys(G.styles), cards=new Map(), visible=new Set();
+const observe=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting)visible.add(e.target.dataset.id);else visible.delete(e.target.dataset.id);
+}));
+const palette={'草木绿':'#56A632','松石青':'#209883','晴空蓝':'#4784DE','紫罗兰':'#9166D8','珊瑚粉':'#DA5E7F','橘子橙':'#E58334'};
+let cfg=G.normalize(), main, filter='', elapsed=1.5, last=0, thumbAt=0, toastTimer, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mainCanvas=$('#main'), range=$('#scrub'), guide=$('#guide');
+const fmt=x=>String(+x.toFixed(3));
+function notice(s){
+  clearTimeout(toastTimer);$('#toast').textContent=s;
+  toastTimer=setTimeout(()=>$('#toast').textContent='',2500);
+}
+function timeText(n){
+  return String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
+}
+function showTime(){
+  const value=Math.min(elapsed,cfg.seconds);
+  range.value=10000*value/cfg.seconds;
+  range.style.setProperty('--pos',range.value/100+'%');
+  const text=timeText(value);
+  if($('#clock b').textContent!==text)$('#clock b').textContent=text;
+  range.setAttribute('aria-valuetext',fmt(value)+' 秒');
+  main.seek(value);
+}
+function paintThumbs(){
+  for(const id of visible)cards.get(id)?.bar?.seek(Math.min(cfg.seconds,elapsed));
+}
+function animate(now){
+  if(playing){
+    if(last)elapsed=(elapsed+(now-last)/1000*Number($('#speed').value))%(cfg.seconds+Math.min(.52,cfg.seconds*.12));
+    showTime();
+    if(now-thumbAt>45){paintThumbs();thumbAt=now;}
+  }
+  last=now;
+  requestAnimationFrame(animate);
+}
+function run(value){
+  playing=value;last=0;
+  const title=playing?'暂停':'播放';
+  $('#play').innerHTML=icon(playing?'pause':'play');
+  $('#play').title=title;$('#play').setAttribute('aria-label',title);
+  if(value&&elapsed>=cfg.seconds)elapsed=0;
+}
+function initCards(){
+  ids.forEach(id=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='option';btn.dataset.id=id;
+    btn.setAttribute('aria-label',id+' '+G.styles[id]);
+    btn.innerHTML='<span class="optname row"><span class="code">'+id+'</span>'+G.styles[id]+'<span class="check">'+icon('check')+'</span></span><span class="mini"><canvas aria-hidden="true"></canvas></span>';
+    btn.onclick=()=>{
+      choose(id);
+      if($('.viewer').getBoundingClientRect().top<0) $('.viewer').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    };
+    $('#cards').append(btn);cards.set(id,{btn,canvas:btn.querySelector('canvas')});observe.observe(btn);
+  });
+}
+function choose(id){
+  cfg.style=id;$('#code').textContent=id;$('#name').textContent=G.styles[id];
+  $('.kind').textContent=id[0]==='A'?'角色款':'简约款';
+  main?.destroy();main=G.create(mainCanvas,{...cfg,width:2000});showTime();
+  for(const [key,{btn}] of cards)btn.setAttribute('aria-pressed',key===id);
+}
+const filtered=()=>ids.filter(id=>id.startsWith(filter));
+function list(group){
+  filter=group;const matches=filtered();
+  $('.count').textContent=matches.length;
+  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===group));
+  for(const [id,{btn}] of cards)btn.hidden=!matches.includes(id);
+  if(!matches.includes(cfg.style))choose(matches[0]);
+}
+function shift(step){
+  const matches=filtered();choose(matches[(matches.indexOf(cfg.style)+step+matches.length)%matches.length]);
+}
+function update(){
+  cfg=G.normalize(cfg);
+  elapsed=Math.min(elapsed,cfg.seconds);
+  choose(cfg.style);
+  $('#total').textContent='共 '+fmt(cfg.seconds)+' 秒';
+  $('#clock span').textContent=timeText(cfg.seconds);
+  $('#clock').title='总时长 '+fmt(cfg.seconds)+' 秒';
+  $('#color').value=cfg.color;document.documentElement.style.setProperty('--accent',cfg.color);
+  let custom=true;
+  all('.swatch').forEach(b=>{
+    const selected=cfg.color.toUpperCase()===b.dataset.color;
+    b.setAttribute('aria-pressed',selected);b.innerHTML=selected?icon('check'):'';
+    if(selected)custom=false;
+  });
+  $('.picker').classList.toggle('selected',custom);
+  $('.picker').style.background=custom?cfg.color:'';
+  for(const [id,obj] of cards){
+    obj.bar?.destroy();obj.bar=G.create(obj.canvas,{...cfg,style:id,width:850}).seek(elapsed);
+  }
+}
+function readRows(report=false){
+  const labels=[], durations=[];
+  for(const row of all('.field')){
+    const [name,sec]=row.querySelectorAll('input');
+    name.setCustomValidity(name.value.trim()?'':'请填写章节名称');
+    if(!name.validity.valid||!sec.validity.valid){
+      if(report)(name.validity.valid?sec:name).reportValidity();
+      return false;
+    }
+    labels.push(name.value.trim());durations.push(sec.valueAsNumber);
+  }
+  cfg.labels=labels;cfg.durations=durations;return true;
+}
+function renderRows(){
+  $('#rows').replaceChildren();
+  cfg.labels.forEach((s,i)=>{
+    const el=document.createElement('div');el.className='field';
+    el.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span><input type="text" required aria-label="第 '+(i+1)+' 章名称"><input type="number" required min="0.01" max="86400" step="any" aria-label="第 '+(i+1)+' 章秒数"><button aria-label="删除第 '+(i+1)+' 章">'+icon('close')+'</button>';
+    const [label,duration]=el.querySelectorAll('input'), remove=el.querySelector('button');
+    label.value=s;duration.value=cfg.durations[i];
+    remove.disabled=cfg.labels.length===1;
+    remove.onclick=()=>{
+      el.remove();
+      const rows=all('.field');
+      rows.forEach((row,j)=>{
+        const [name,sec]=row.querySelectorAll('input'), btn=row.querySelector('button');
+        row.querySelector('.num').textContent=String(j+1).padStart(2,'0');
+        name.setAttribute('aria-label','第 '+(j+1)+' 章名称');
+        sec.setAttribute('aria-label','第 '+(j+1)+' 章秒数');
+        btn.setAttribute('aria-label','删除第 '+(j+1)+' 章');
+        btn.disabled=rows.length===1;
+      });
+      $('#add').disabled=false;
+      if(readRows())update();
+    };
+    $('#rows').append(el);
+  });
+  $('#add').disabled=cfg.labels.length>=8;
+}
+function valid(){
+  if(!readRows(true))return false;
+  update();return true;
+}
+function promptText(){
+  return '用 $gangan-progress 的 '+cfg.style+'「'+G.styles[cfg.style]+'」做一条 '+fmt(cfg.seconds)+' 秒的进度条。章节依次为'+cfg.labels.map((s,i)=>'「'+s+'」'+cfg.durations[i]+' 秒').join('、')+'，主色 '+cfg.color.toUpperCase()+'。请生成透明背景、可离线播放的 HTML 动画。';
+}
+function help(){
+  if(!valid())return;
+  $('#prompt').value=promptText();guide.showModal();
+}
+async function copy(){
+  if(!guide.open&&!valid())return;
+  const value=promptText();
+  try{
+    await navigator.clipboard.writeText(value);
+    if(guide.open)guide.close();
+    notice('调用语句已复制');
+  }catch{
+    if(!guide.open)help();
+    $('#prompt').select();
+    if(document.execCommand('copy')){guide.close();notice('调用语句已复制');}
+    else $('#again').textContent='已选中语句，请按 ⌘C 或 Ctrl+C';
+  }
+}
+function save(blob,file){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);link.download=file;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+}
+Object.entries(palette).forEach(([name,hex])=>{
+  const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);
+  b.className='swatch';b.dataset.color=hex;b.style.backgroundColor=hex;
+  b.onclick=()=>{cfg.color=hex;update();};$('.swatches').insertBefore(b,$('.picker'));
+});
+all('[data-filter]').forEach(b=>b.onclick=()=>list(b.dataset.filter));
+$('#rows').oninput=()=>{if(readRows())update();};
+$('#add').onclick=()=>{
+  if(!readRows(true))return;
+  cfg.labels.push('章节'+(cfg.labels.length+1));cfg.durations.push(3);
+  renderRows();update();$('.field:last-child input').select();
+};
+$('#reset').onclick=()=>{cfg=G.normalize({style:cfg.style});elapsed=1.5;$('#speed').value='1';renderRows();update();notice('已恢复默认章节、时长和主色');};
+$('#color').oninput=e=>{cfg.color=e.target.value;update();};
+$('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);
+$('#play').onclick=()=>run(!playing);
+$('#replay').onclick=()=>{elapsed=0;run(true);showTime();paintThumbs();};
+range.oninput=()=>{run(false);elapsed=cfg.seconds*Number(range.value)/10000;showTime();for(const obj of cards.values())obj.bar.seek(elapsed);};
+$('#expand').hidden=!document.fullscreenEnabled;
+$('#expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('.viewer').requestFullscreen();}catch{notice('浏览器未开启全屏权限');}};
+document.addEventListener('keydown',e=>{
+  if(guide.open||e.target.closest('input,select,button,textarea')||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.code==='Space'){e.preventDefault();run(!playing);}
+  if(e.code==='ArrowRight'||e.code==='ArrowLeft')shift(e.code==='ArrowRight'?1:-1);
+});
+document.addEventListener('visibilitychange',()=>{last=0;});
+$('#copy').onclick=$('#again').onclick=copy;
+$('#help').onclick=help;$('#close').onclick=()=>guide.close();
+$('#png').onclick=()=>{if(valid()){const file=cfg.style+'-'+G.styles[cfg.style]+'.png';mainCanvas.toBlob(blob=>save(blob,file),'image/png');}};
+$('#html').onclick=()=>{if(valid())save(new Blob([G.html({...cfg,width:2000})],{type:'text/html;charset=utf-8'}),cfg.style+'-'+G.styles[cfg.style]+'.html');};
+initCards();renderRows();update();run(playing);requestAnimationFrame(animate);
+</script>
+</body>
+</html>
