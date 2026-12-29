@@ -1,4 +1,4 @@
-# Gangan Progress · 敢敢进度条
+# Gangan Video Progress · 敢敢进度条
 
 **[Download skill](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress.zip) · [Offline gallery](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress-gallery.html) · [17-second demo](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress-demo.mp4) · [Release notes](https://github.com/DareYang/gangan-video-progress/releases/tag/v1.0.0)**
 
