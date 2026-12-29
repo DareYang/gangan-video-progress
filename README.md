@@ -6,7 +6,9 @@
 
 **说出章节名和每段时长，就能生成一条跟着视频走的进度条。** 适合口播、录屏教程和课程视频，也能放进网页或 HTML 课件。
 
-![四款进度条同步播放，分别展示小人沿轨道移动、踏浪换页、完成步骤打勾和斜纹填充](docs/preview.gif)
+**20 款同步演示**　上方是 10 款角色动画，下方是 10 款简约动画。若页面未自动播放，可[打开循环 GIF](https://raw.githubusercontent.com/DareYang/gangan-video-progress/main/docs/preview.gif) 或 [查看 8 秒视频](docs/preview-20.mp4)。
+
+![20 款草木绿进度条同步播放，从开场、工具介绍、实操演示走到总结](docs/preview.gif)
 
 > 用 `$gangan-progress` 的 A01 直线滑轨，给这条 30 秒的教程做进度条。开场 3 秒，工具介绍 7 秒，实操演示 16 秒，总结 4 秒。导出透明 MOV。
 

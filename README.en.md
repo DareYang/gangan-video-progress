@@ -6,7 +6,9 @@
 
 **Turn chapter names and timings into an animated progress bar.** Use it in a tutorial, a screen recording or a web presentation. Choose from 10 character animations and 10 minimal designs.
 
-![Four synchronized chapter animations featuring a walking mascot, a wave, checkmarks and a striped bar](docs/preview.gif)
+**All 20 styles in motion** · 10 character animations above, 10 minimal designs below. If playback is paused, [open the looping GIF](https://raw.githubusercontent.com/DareYang/gangan-video-progress/main/docs/preview.gif) or [watch the 8-second video](docs/preview-20.mp4).
+
+![All 20 green progress bars animate together through four chapters from intro to recap](docs/preview.gif)
 
 ## Try it offline
 
