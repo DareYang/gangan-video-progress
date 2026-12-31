@@ -4,6 +4,32 @@
 
 先确定你手里的文件。下载仓库源码后，在包含 `README.md` 的目录执行下方命令。如果下载的是单独的 Skill 安装包，在解压后能看到 `gangan-progress` 文件夹的位置运行。
 
+<a id="auto"></a>
+
+## 自动给原片加进度条
+
+安装带有 libx264 的 FFmpeg 和 ffprobe，确认都在 PATH 中。推荐 Python 3.11 或 3.12 虚拟环境，并安装系统中文字体。以下命令在项目根目录执行。
+
+```bash
+python3 -m pip install playwright faster-whisper opencv-python-headless
+python3 -m playwright install chromium
+python3 gangan-progress/scripts/auto_video.py --input 原片.mp4 --style A01 --out 成片.mp4
+```
+
+- 脚本依次使用指定的 `--srt 字幕.srt`、同名 UTF-8 SRT、首条受支持的内嵌文本字幕或第一条音轨。已有字幕可免装 faster-whisper。画面中烧录的文字仅参与避让。没有字幕和有效语音时生成单段总进度。
+- 语音识别在本机运行，默认使用中文 small 模型，首次使用可能从 Hugging Face 下载权重。可用 `--model` 指定本地模型目录，`--offline` 禁止下载，`--language auto` 自动判断语言。脚本按提示语、停顿和词汇变化提取标题，中文步骤类口播效果更稳定。默认最多 5 章，`--max-chapters 8` 可调高上限。通过 Codex 使用时，Skill 还会引导助手根据转写上下文优化标题。
+- 自动模式抽帧选固定位置。macOS 优先用 Swift 和 Vision 检测人脸、上半身和文字，OpenCV 备选检测正脸和疑似文字行。抽帧可能漏掉短暂出现的内容。检测不可用或两侧冲突时，在画幅内等比缩小原画面并留出顶部空间。可用 `--position band` 强制留白，或用 `--position top`、`--position bottom` 固定覆盖位置。用 `--width-ratio 0.8` 指定占屏宽的比例。
+- MP4 视频重新编码为 H.264，常见 AAC 音轨直接复制，不兼容的音频转 AAC。建议使用普通 SDR 素材。原片不会被覆盖。转写稿和章节表保存在输出目录，分享前检查隐私。
+
+### 改一次标题，无需重新识别
+
+编辑成片旁的 `成片.chapters.json`，调整 chapters 中的 title 和 start。也可先用第一条命令只做分析。JSON 可直接写成 `[{"start":0,"title":"开场"},{"start":5.3,"title":"实操"}]`，起点以秒计，须从零递增且小于片长。然后执行第二条命令。
+
+```bash
+python3 gangan-progress/scripts/auto_video.py --input 原片.mp4 --analyze-only --out 分析.json
+python3 gangan-progress/scripts/auto_video.py --input 原片.mp4 --chapters 分析.json --style B06 --out 新成片.mp4
+```
+
 ## 从时间点得到章节秒数
 
 假设原视频长 30 秒，演示从第 10 秒开始，总结从第 26 秒开始。把相邻起点相减，最后一章用视频总长减去最后的起点。

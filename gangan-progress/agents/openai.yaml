@@ -1,4 +1,4 @@
 interface:
   display_name: "敢敢进度条"
-  short_description: "用二十款进度条动画制作章节导航、步骤指示和透明视频叠层"
-  default_prompt: "用 $gangan-progress 做一条 12 秒的 A01 直线滑轨，分为开场、演示、总结三段。"
+  short_description: "自动识别口播或字幕，分章并将二十款动态进度条合成到原视频副本"
+  default_prompt: "用 $gangan-progress 给这条视频自动分章，添加绿色 A01 进度条，避开人物和字幕，保留原声并导出 MP4。"

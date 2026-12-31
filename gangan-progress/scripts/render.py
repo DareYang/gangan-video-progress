@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline HTML/PNG/video export for 敢敢进度条. Python 3.9+."""
 import argparse
+from contextlib import contextmanager
 import base64
 import json
 import math
@@ -125,13 +126,12 @@ def encode(a, dest, frame):
             raise
 
 
-def media(a, dest):
+@contextmanager
+def canvas_page(cfg):
     try:
         from playwright.sync_api import sync_playwright, Error
     except ImportError as exc:
         raise RuntimeError("PNG 和视频需安装 Python Playwright 及 Chromium。详见 SKILL.md。") from exc
-    if a.ext in VIDEO and not shutil.which("ffmpeg"):
-        raise RuntimeError("视频导出需要 FFmpeg，请确认它在 PATH 中。")
     with sync_playwright() as pw:
         try:
             browser = pw.chromium.launch()
@@ -147,18 +147,24 @@ def media(a, dest):
             page.evaluate("""cfg => {
                 window.canvas=document.querySelector('canvas');
                 window.bar=GanganProgress.create(canvas,cfg);
-            }""",config(a))
-
-            def frame(seconds):
-                data = page.evaluate("t=>{bar.seek(t);return canvas.toDataURL('image/png').split(',')[1]}",seconds)
-                return base64.b64decode(data)
-
-            if a.ext == ".png":
-                dest.write_bytes(frame(a.at if a.at is not None else a.durations[0]/2))
-            else:
-                encode(a, dest, frame)
+            }""",cfg)
+            yield page
         finally:
             browser.close()
+
+
+def media(a, dest):
+    if a.ext in VIDEO and not shutil.which("ffmpeg"):
+        raise RuntimeError("视频导出需要 FFmpeg，请确认它在 PATH 中。")
+    with canvas_page(config(a)) as page:
+        def frame(seconds):
+            data = page.evaluate("t=>{bar.seek(t);return canvas.toDataURL('image/png').split(',')[1]}",seconds)
+            return base64.b64decode(data)
+
+        if a.ext == ".png":
+            dest.write_bytes(frame(a.at if a.at is not None else a.durations[0]/2))
+        else:
+            encode(a, dest, frame)
 
 
 def main():

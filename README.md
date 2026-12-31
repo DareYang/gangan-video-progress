@@ -1,10 +1,14 @@
 # 敢敢进度条 · Gangan Video Progress
 
-**[下载 Skill 安装包](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress.zip) · [下载离线选款页](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress-gallery.html) · [下载 17 秒演示](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress-demo.mp4) · [版本说明](https://github.com/DareYang/gangan-video-progress/releases/tag/v1.0.0)**
+**[下载 Skill 安装包](https://github.com/DareYang/gangan-video-progress/releases/download/v1.1.0/gangan-progress.zip) · [下载离线选款页](https://github.com/DareYang/gangan-video-progress/releases/download/v1.1.0/gangan-progress-gallery.html) · [下载 17 秒演示](https://github.com/DareYang/gangan-video-progress/releases/download/v1.1.0/gangan-progress-demo.mp4) · [版本说明](https://github.com/DareYang/gangan-video-progress/releases/tag/v1.1.0)**
 
 [English](README.en.md) · [20 款样式](#styles) · [安装 Skill](#install) · [视频导出与网页接入](docs/guide.md)
 
-**说出章节名和每段时长，就能生成一条跟着视频走的进度条。** 适合口播、录屏教程和课程视频，也能放进网页或 HTML 课件。
+**把口播视频交给 Codex，就能自动分章、加进度条，导出保留原声的 MP4。** 支持 20 款动画，也能单独生成透明素材。
+
+> 用 `$gangan-progress` 给这个视频加绿色 A01 进度条，自动提炼章节，避开字幕和人物，保留原声。
+
+安装 Skill 后附上视频或提供本地路径。已有字幕可直接用，否则在本机转写。分章和位置检测可能有误，成片旁会保存可改的章节表。首次使用请看[自动合成环境与命令](docs/guide.md#auto)。离线选款网页仅用于预览和手动编辑。
 
 **20 款同步演示**　上方是 10 款角色动画，下方是 10 款简约动画。若页面未自动播放，可[打开循环 GIF](https://raw.githubusercontent.com/DareYang/gangan-video-progress/main/docs/preview.gif) 或 [查看 8 秒视频](docs/preview-20.mp4)。
 

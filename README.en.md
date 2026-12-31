@@ -1,10 +1,20 @@
 # Gangan Video Progress · 敢敢进度条
 
-**[Download skill](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress.zip) · [Offline gallery](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress-gallery.html) · [17-second demo](https://github.com/DareYang/gangan-video-progress/releases/download/v1.0.0/gangan-progress-demo.mp4) · [Release notes](https://github.com/DareYang/gangan-video-progress/releases/tag/v1.0.0)**
+**[Download skill](https://github.com/DareYang/gangan-video-progress/releases/download/v1.1.0/gangan-progress.zip) · [Offline gallery](https://github.com/DareYang/gangan-video-progress/releases/download/v1.1.0/gangan-progress-gallery.html) · [17-second demo](https://github.com/DareYang/gangan-video-progress/releases/download/v1.1.0/gangan-progress-demo.mp4) · [Release notes](https://github.com/DareYang/gangan-video-progress/releases/tag/v1.1.0)**
 
 [简体中文](README.md) · [Character styles](docs/styles-a.png) · [Minimal styles](docs/styles-b.png)
 
-**Turn chapter names and timings into an animated progress bar.** Use it in a tutorial, a screen recording or a web presentation. Choose from 10 character animations and 10 minimal designs.
+**Add animated chapters to a video from captions or local speech recognition.** Attach a clip in Codex and ask `$gangan-progress` to identify chapters, apply A01 and export an MP4 with audio. The offline gallery remains a manual editor.
+
+With FFmpeg and ffprobe on PATH, run these commands in a Python 3.11 or 3.12 environment. The first transcription may download model weights. For English, use `--language en`. A matching SRT skips speech recognition. Review the resulting chapter JSON and sampled placement. If detection is unavailable, the video is fitted below a dedicated bar.
+
+```bash
+python3 -m pip install playwright faster-whisper opencv-python-headless
+python3 -m playwright install chromium
+python3 gangan-progress/scripts/auto_video.py --input video.mp4 --language en --style A01 --out finished.mp4
+```
+
+**Manual mode** Use it in a tutorial, a screen recording or a web presentation. Choose from 10 character animations and 10 minimal designs.
 
 **All 20 styles in motion** · 10 character animations above, 10 minimal designs below. If playback is paused, [open the looping GIF](https://raw.githubusercontent.com/DareYang/gangan-video-progress/main/docs/preview.gif) or [watch the 8-second video](docs/preview-20.mp4).
 
@@ -61,7 +71,7 @@ python3 gangan-progress/scripts/render.py --style B06 --labels Intro Tools Demo 
 | WebM | VP9 with alpha for compatible web players. |
 | MP4 | H.264 with a solid background for easy playback. |
 
-Use `--seconds 30` for equal durations or `--durations 3 7 16 4` for individual timings. Chapter widths fit their labels, while transitions follow the supplied timestamps. Short labels work best on narrow screens. The exported clips are silent.
+Use `--seconds 30` for equal durations or `--durations 3 7 16 4` for individual timings. Chapter widths fit their labels, while transitions follow the supplied timestamps. Short labels work best on narrow screens. Standalone render.py clips are silent. auto_video.py retains the original audio.
 
 For browser integration, load [progress.js](gangan-progress/assets/progress.js) and call `bar.seek(seconds)` from your media clock. See the [integration example](docs/guide.md#web) for a working snippet.
 
