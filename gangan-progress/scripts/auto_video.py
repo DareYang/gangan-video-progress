@@ -89,8 +89,9 @@ def compose(a, m, r, items, dest):
     if band:
         sw = placement.even(w*(h-band)/h)
         base += f',scale={sw}:{h-band},pad={w}:{h}:(ow-iw)/2:{band}:color=0xF4F8F0'
+    # Assign each overlay frame a timestamp from its index, independent of pipe timing.
     fps = min(Fraction(30), Fraction(m["fps"]))
-    graph = (base + f'[bg];[1:v]settb=AVTB,setpts=PTS+{m["lead"]}/TB[bar];'
+    graph = (base + f'[bg];[1:v]settb=AVTB,setpts=N*{fps.denominator}/({fps.numerator}*TB)+{m["lead"]}/TB[bar];'
              f'[bg][bar]overlay={r["x"]}:{r["y"]}:eof_action=repeat[v]')
     cmd = ["ffmpeg","-v","error","-i",str(a.input),"-framerate",str(fps),"-f","image2pipe",
            "-vcodec","png","-i","pipe:0","-filter_complex",graph,"-map","[v]","-map","0:a?",
@@ -112,6 +113,8 @@ def compose(a, m, r, items, dest):
             c.save(); c.resetTransform(); c.globalCompositeOperation='destination-over';
             c.fillStyle='rgba(251,254,249,.94)'; c.beginPath();
             c.roundRect(0,0,w,h,w*.044); c.fill(); c.restore();
+            if (c.isContextLost() || c.getImageData(w>>1,h>>1,1,1).data[3]<220)
+              throw Error('动画画布丢失，请重新导出。');
             return canvas.toDataURL().split(',')[1];
           }
         }""")

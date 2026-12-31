@@ -146,6 +146,7 @@ def canvas_page(cfg):
             page.add_script_tag(content=ENGINE)
             page.evaluate("""cfg => {
                 window.canvas=document.querySelector('canvas');
+                canvas.getContext('2d',{willReadFrequently:true});
                 window.bar=GanganProgress.create(canvas,cfg);
             }""",cfg)
             yield page
