@@ -79,7 +79,7 @@ def sentences(words, duration, offset=0):
         # Keep a real word timestamp when Whisper merges short clauses.
         midpoint = (words[0][0] + words[-1][1]) / 2
         breaks = [i for i in range(1, len(words))
-                  if words[i-1][2].rstrip().endswith((",", "，", ";", "；", "。", "."))]
+                  if words[i-1][2].rstrip().endswith((",", "，", "﹑", "、", ";", "；", "。", "."))]
         if breaks:
             k = min(breaks, key=lambda i: abs(words[i][0] - midpoint))
             rows = [(part[0][0], part[-1][1], "".join(w[2] for w in part))
@@ -125,7 +125,7 @@ def title_for(texts, index, intro):
     body = whole[cue.end():] if cue else texts[0]
     if cue and cue[0].startswith(("总结", "小结", "注意事项")):
         return "注意事项" if "注意" in cue[0] else "总结"
-    phrases = re.split(r"[,，:：;；。！？!?、.]", body)
+    phrases = re.split(r"[,，﹑:：;；。！？!?、.]", body)
     for phrase in phrases:
         phrase = FILLER.sub("", phrase.strip())
         if len(phrase) < 2:
