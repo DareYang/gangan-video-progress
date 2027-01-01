@@ -22,6 +22,12 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(chapters.sentences([(0, .1, "讲解。")], 5, .7), [(.7,.8,"讲解。")])
         self.assertEqual(chapters.suggest([], 30), [{"start": 0, "title": "进度"}])
 
+    def test_short_speech(self):
+        rows = [(0, 1.1, "确定选题。"), (1.3, 2.6, "录制画面。")]
+        self.assertEqual(chapters.suggest(rows, 3)[1]["start"], 1.3)
+        self.assertEqual(chapters.suggest(rows[:1], 3)[1]["start"], .55)
+        self.assertEqual(len(chapters.suggest(rows, 3, limit=1)), 1)
+
     def test_bad_times(self):
         for times in [[1], [0, 0], [0, 5, 3], [0, 10], [0, float("nan")]]:
             with self.assertRaises(ValueError):

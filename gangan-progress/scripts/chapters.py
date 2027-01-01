@@ -75,6 +75,15 @@ def sentences(words, duration, offset=0):
         end = b
     if text:
         rows.append((start, end, text))
+    if len(rows) == 1 and len(words) > 1:
+        # Keep a real word timestamp when Whisper merges short clauses.
+        midpoint = (words[0][0] + words[-1][1]) / 2
+        breaks = [i for i in range(1, len(words))
+                  if words[i-1][2].rstrip().endswith((",", "，", ";", "；", "。", "."))]
+        if breaks:
+            k = min(breaks, key=lambda i: abs(words[i][0] - midpoint))
+            rows = [(part[0][0], part[-1][1], "".join(w[2] for w in part))
+                    for part in (words[:k], words[k:])]
     return normalize(rows, duration, offset)
 
 
@@ -171,6 +180,15 @@ def suggest(rows, duration, limit=5):
     if len(selected) <= 2:
         target = min(limit, 1 + int(duration // 14), max(1, len(rows)//2))
         choose(other, target, max(4, duration / (target * 2)))
+    if len(selected) == 1 and limit > 1:
+        middle = (rows[0][0] + rows[-1][1]) / 2
+        candidates = [i for i in range(1, len(rows)) if 0 < rows[i][0] < duration]
+        if candidates:
+            selected.append(min(candidates, key=lambda i: abs(rows[i][0] - middle)))
+        else:
+            # A single utterance has no topic boundary. Label playback phases honestly.
+            split = middle if 0 < middle < duration else duration / 2
+            return [{"start": 0, "title": "前半段"}, {"start": split, "title": "后半段"}]
     selected.sort()
     result, used = [], set()
     for k, i in enumerate(selected):
